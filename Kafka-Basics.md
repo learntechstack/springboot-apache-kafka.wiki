@@ -15,6 +15,12 @@ Even if the message is consumed by the consumer, the message still resides in Ka
 3. Ordering is guaranteed only at the partition level.
 4. All the records/messages that are coming to Kafka are persisted in a commit log file, like we have in databases, however here the commit log file is a distributed file.
 
+## Setting up Kafka in Local
+There are 2 major components with Kafka : 
+1. Zookeeper - This keeps metadata 
+2. Kafka Broker.
+
+
 
 
 
