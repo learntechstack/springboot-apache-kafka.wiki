@@ -61,6 +61,25 @@ kafka-console-consumer --bootstrap-server kafka1:19092 \
                        --topic test-topic --group console-consumer-41911\
                        --property "key.separator= - " --property "print.key=true"`
 
+Consume Messages with Headers:
+`sudo docker exec --interactive --tty kafka1  kafka-console-consumer --bootstrap-serve
+r kafka1:19092 --topic test-topic   --from-beginning --property "print.headers=true" --property "print.timestamp=true" --property "print.key=true" `
+
+
+###Consumer Offsets:
+
+The consumer should have a group.id associated with it.
+There are 3 ways in which a consumer can consume the messages:
+1. From beginning
+2. Latest: which means only the messages that are produced after the consumer is spun up.
+3. specific offset: This option is available only programatically.
+
+Once the consumer consumes the messages to a specific offset, it commits the offset value in the **_consumer_offsets** topic, this is an internal topic.
+
+
+
+
+
 
 
 
