@@ -17,8 +17,55 @@ Even if the message is consumed by the consumer, the message still resides in Ka
 
 ## Setting up Kafka in Local
 There are 2 major components with Kafka : 
-1. Zookeeper - This keeps metadata 
-2. Kafka Broker.
+1. Zookeeper - This keeps metadata of the Kafka Brokers and the client i.e. the Kafka consumers.
+2. Kafka Broker- this is the server where the Kafka topics will actually reside, and in turn we know that the real message lives in the Kafka topics and persisted in the commit log file of the filesystem where the Kafka is installed.
+
+Commands to follow for running the SETUP IN LOCAL:
+`docker-compose up`
+
+`docker exec -it kafka1 bash`
+
+`kafka-topics --bootstrap-server kafka1:19092 \
+             --create \
+             --topic test-topic \
+             --replication-factor 1 --partitions 1`
+
+`docker exec --interactive --tty kafka1  \
+kafka-console-producer --bootstrap-server kafka1:19092 \
+                       --topic test-topic`
+
+`docker exec --interactive --tty kafka1  \
+kafka-console-consumer --bootstrap-server kafka1:19092 \
+                       --topic test-topic \
+                       --from-beginning`
+
+#### Kafka producer with a key in the message.
+The kafka message has 2 parts, Key:value. Key is optional part and value is mandatory.
+Before the message is put into the partition of the topic, there is a partitioner in between that reads the message, if the message has got the key, it will apply some hashing technique and the related messages will end up in the same partition, this will guarantee the ordering of the messages if this is required by the consumer. Otherwise the partitioner follows the round robin approach and will push the messages one by one into the different partitions.
+
+Commands to publish the messages with key and value.
+`docker exec --interactive --tty kafka1  \
+kafka-console-producer --bootstrap-server kafka1:19092 \
+                       --topic test-topic \
+                       --property "key.separator=-" --property "parse.key=true"`
+
+`docker exec --interactive --tty kafka1  \
+kafka-console-consumer --bootstrap-server kafka1:19092 \
+                       --topic test-topic \
+                       --from-beginning \
+                       --property "key.separator= - " --property "print.key=true"`
+
+Consumer messages using the consumer group:
+`docker exec --interactive --tty kafka1  \
+kafka-console-consumer --bootstrap-server kafka1:19092 \
+                       --topic test-topic --group console-consumer-41911\
+                       --property "key.separator= - " --property "print.key=true"`
+
+
+
+
+
+
 
 
 
