@@ -116,6 +116,25 @@ kafka-topics --bootstrap-server kafka1:19092 --describe \
 kafka-topics --bootstrap-server kafka1:19092 \
 --alter --topic test-topic --partitions 40`
 
+## Commit Log and Retention policy:
+
+The messages that are written to the topic in the partition are persisted in the commit log files that are present in the file system of the kafka broker. The number of log files created is equal to the number of partitions.
+The consumer can see the message only after the message is committed to the log file.
+All of the properties lie in a file called server.properties, that is present in the file system where the kafka broker is installed.
+
+### Retention policy:
+The value can be configured using the log.retention.hours property in the server.properties file.
+The default retention time is 168 hours.
+
+## Kafka as Distributed Streaming system:
+A Kafka cluster is a combination of more than one broker.
+
+
+
+
+
+
+
 
 
 
