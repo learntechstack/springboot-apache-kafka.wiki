@@ -76,6 +76,46 @@ There are 3 ways in which a consumer can consume the messages:
 
 Once the consumer consumes the messages to a specific offset, it commits the offset value in the **_consumer_offsets** topic, this is an internal topic.
 
+## Consumer Groups:
+The consumer groups are responsible for scalable message consumption. Keeping the same group id, we can spin up different instances of the consumer and divide the partitions, so now all consumers of the consumer group will simultaneously consume messages from the partition.
+The poller thread in consumer is always a single threaded application, so regardless of how many partitions of the topic, a single consumer will always poll using a single thread.
+The various applications who are consuming from the same Kafka topic should have different consumer group id, so that the process the messages accordingly.
+Kafka broker is the one who manages the consumer groups.
+
+
+### General Kafka Commands:
+**To list all the topics in the broker:**
+
+`docker exec --interactive --tty kafka1  \
+kafka-topics --bootstrap-server kafka1:19092 --list
+`
+**List the consumer groups:**
+
+`docker exec --interactive --tty kafka1  \
+kafka-consumer-groups --bootstrap-server kafka1:19092 --list`
+
+**Consumer Groups and their offset**
+
+`docker exec --interactive --tty kafka1  \
+kafka-consumer-groups --bootstrap-server kafka1:19092 \
+--describe --group console-consumer-41911`
+
+**Describe all Kafka topics:**
+
+`docker exec --interactive --tty kafka1  \
+kafka-topics --bootstrap-server kafka1:19092 --describe`
+
+**Command to describe specific Kafka topics**
+
+`docker exec --interactive --tty kafka1  \
+kafka-topics --bootstrap-server kafka1:19092 --describe \
+--topic test-topic`
+
+**Command to alter topic partitions**
+`docker exec --interactive --tty kafka1  \
+kafka-topics --bootstrap-server kafka1:19092 \
+--alter --topic test-topic --partitions 40`
+
 
 
 
