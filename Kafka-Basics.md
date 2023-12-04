@@ -2,6 +2,7 @@
 Topics live with the Broker.
 ### Producer
 Produces the messages based on the name of the Topic.
+Producer also has a layer called Partitioner, that determines which partition will be chosen for the outgoing message.
 
 ### Consumer:
 The consumer will continuously keep on polling the topics for new messages.
@@ -128,6 +129,34 @@ The default retention time is 168 hours.
 
 ## Kafka as Distributed Streaming system:
 A Kafka cluster is a combination of more than one broker.
+When client has to persist some message, it will always invoke the leader of the partition. Who is the leader in the cluster is someone who joins the cluster initially.
+When the consumer starts consuming, the poll will go to all the partitions of the topic.
+
+### Consumers with group-id
+If there are more than one instances of the same consumer with similar group-id, then the message consumption can be scaled, because now the different instances of the same group id will consume the messages from different partitions.
+
+
+### Data loss handling:
+
+Replication factor: The number of copies of the message, 3 means 1 origin and 2 other copies.
+The messages will be stored in different brokers of the cluster. When the cluster is formed, one of the broker will be the controller or the leader node. In case of failure, that node determines which other broker node will become the leader of the partition and where will the replica reside.
+
+### In Sync Replica
+The number of nodes that are in sync in real time.
+The recommended value is more than 1 and the Ideal condition should be ISR= Replication factor.
+
+If a topic is set up with the In sync replica property set to a value greater than 1, then the producer will not be able to produce messages if the minimum required brokers are not up.
+While publishing the message, the producer will receive an error, because Kakfa is not able to guarantee the minimum replication required.
+
+
+
+
+
+
+
+ 
+
+
 
 
 
