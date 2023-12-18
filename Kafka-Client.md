@@ -10,3 +10,14 @@ The record accumulator has record batch inside it, which are equal to the number
 
 ### Configuring the Kafka Template: 
 There are a few parameters for this.
+
+Kafka Admin is a class that is part of the SpringKafka. This can be used to create the topics programmatically.
+the steps involved in that:
+
+1. Create a Kafka Admin bean.
+2. Create a topic bean.
+
+
+
+
+
