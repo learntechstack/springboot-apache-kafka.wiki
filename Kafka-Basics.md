@@ -67,7 +67,7 @@ Consume Messages with Headers:
 r kafka1:19092 --topic test-topic   --from-beginning --property "print.headers=true" --property "print.timestamp=true" --property "print.key=true" `
 
 
-###Consumer Offsets:
+### Consumer Offsets:
 
 The consumer should have a group.id associated with it.
 There are 3 ways in which a consumer can consume the messages:
