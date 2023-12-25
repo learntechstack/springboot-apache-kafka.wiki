@@ -14,8 +14,10 @@ There are a few parameters for this.
 Kafka Admin is a class that is part of the SpringKafka. This can be used to create the topics programmatically.
 the steps involved in that:
 
-1. Create a Kafka Admin bean.
+1. Create a Kafka Admin bean. (This can be configured on the application.yml of the application)
 2. Create a topic bean.
+
+
 
 
 
