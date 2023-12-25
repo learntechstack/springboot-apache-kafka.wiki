@@ -17,6 +17,15 @@ the steps involved in that:
 1. Create a Kafka Admin bean. (This can be configured on the application.yml of the application)
 2. Create a topic bean.
 
+Once these two are created and the application is restarted, there will be a topic created by the application. We can initialise a consumer that can read from this topic and can get the values.
+Consuming message from the topic can be done using the below command:
+`docker exec --interactive --tty kafka1  \
+kafka-console-consumer --bootstrap-server kafka1:19092 \
+                       --topic test-topic \
+                       --from-beginning`
+
+
+
 
 
 
