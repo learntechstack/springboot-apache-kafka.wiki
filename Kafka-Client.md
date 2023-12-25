@@ -24,6 +24,18 @@ kafka-console-consumer --bootstrap-server kafka1:19092 \
                        --topic test-topic \
                        --from-beginning`
 
+## Sending messages to the Kafka topic.
+Now to send messages to the Kafka topics, we can make use of the **Kafka Templates**. Kafka template can be thought of as a normal JDBC template which is being used to connect with the database.
+Kafka template has got a number of methods that will allow us to send messages to the topic.
+The send methods to the topic using the Kafka template are actually async calls, which means they are non blocking calls and they return completable future ( introduced in java 8) and they are non blocking feature.
+
+However when the send method is used, the first time when the kafka template tries to connect with the topic, the first call is always a blocking call where it tries to get the metadata of the topic, once this call is established then the calls are async calls.
+
+To make the call blocking, You can use .get().
+
+Rather than using the (key, value, topic) in the send method. We can also explore the option of **ProducerRecord**. The producer record, can have headers also in it.
+
+
 
 
 
