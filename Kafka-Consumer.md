@@ -18,6 +18,14 @@ The @KafkaListener Annotation is the best way to leverage the concurrent polling
 
 The Kafka broker in the Kafka cluster, one of them would be the group coordinator. When more than one consumer are spun up with the same consumer group-id, then the group co-ordinator would know in advance and would try to rebalance the assignment of partitions of the topic to the 2 different consumers.
 
+There is a class called partitionAssigner, which will assign the partition based on the strategy.
+
+### How offsets are managed:
+
+The consumer has a Poll method that keeps on polling the topic and once the messages are consumed, it will commit the offset. As we know that there is a _commit_offset topic, that keeps the offset count. The offset commit, can be maintained at different level, like BATCH, TIME, MANUAL etc. Here batch means, after receiving a bunch of messages and processing the offset commit is increased, similarly Manual means we acknowledge to the topic that the message is processed, you can increase the offset commit value.
+
+
+
 
 
 ### Launching the same application with different port number
